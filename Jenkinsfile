@@ -52,7 +52,10 @@ pipeline {
 
     post {
         always { deleteDir() }
-        success { echo 'Pipeline reussi !' }
+        success {
+            echo 'Pipeline reussi !'
+            build job: '/infra-deploy/main', wait: false
+        }
         failure { echo 'Pipeline echoue !' }
     }
 }
